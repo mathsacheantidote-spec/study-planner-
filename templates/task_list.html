@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}My Tasks{% endblock %}
+{% block content %}
+<div class="card">
+  <h2>My Tasks</h2>
+  {% for task in tasks %}
+    <p>{{ task.title }} - {{ task.priority }} - {{ task.status }}</p>
+  {% empty %}
+    <p>No tasks yet.</p>
+  {% endfor %}
+</div>
+{% endblock %}

@@ -1,5 +1,6 @@
 from django.db import models
 
+
 from django.conf import settings
 # Subject: name, color, owner
 # Task: title, description, subject, priority (low/medium/high), status (todo/doing/done), deadline, created_at, owner

@@ -1,13 +1,13 @@
-{% ____ "base.html" %}
+{% extends "base.html" %}
 {% block title %}Login{% endblock %}
 {% block content %}
 <div class="card">
   <h2>Login</h2>
   <form method="post">
-    {% _%}
-    {{ form.____ }}
+    {% csrf_token %}
+    {{ form.as_p }}
     <button class="btn" type="submit">Login</button>
   </form>
-  <p>New here? <a href="{% url '____' %}">Register</a></p>
+  <p>New here? <a href="{% url 'register' %}">Register</a></p>
 </div>
 {% endblock %}
