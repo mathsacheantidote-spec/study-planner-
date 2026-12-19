@@ -25,4 +25,5 @@ urlpatterns = [
     path("register/",views.register, name = "register"),
     path("logout/",views.logout, name = "logout"),
     path("tasks/", views.task_list, name = "task_list"),
+    path("tasks/new/", views.task_create, name = "task_create"),
 ]

@@ -3,6 +3,7 @@ from django.contrib.auth import authenticate, login as auth_login , logout as au
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.forms import AuthenticationForm, UserCreationForm
 from .models import Task
+from .forms import TaskForm
 
 
 # Create your views here.
@@ -34,10 +35,23 @@ def logout(request):
 
 @login_required(login_url="login")
 def home(request):
-    return render(request ,"base.html")
+    return redirect("task_list.html")
 
 @login_required(login_url="login")
 def task_list(request):
     tasks = Task.objects.filter( owner = request.user)
     return render(request , "task_list.html", {"tasks" : tasks})
+
+@login_required(login_url="login")
+def task_create(request):
+    if request.method == "POST":
+        form = TaskForm(request.POST)
+        if form.is_valid():
+            task = form.save(commit=False)
+            task.owner = request.user
+            task.save()
+            return redirect("task_list")
+        else:
+            form = TaskForm()
+        return render(request , "task_form.html", {"form" : form})
 
