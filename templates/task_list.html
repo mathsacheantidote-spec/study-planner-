@@ -3,6 +3,7 @@
 {% block content %}
 <div class="card">
   <h2>My Tasks</h2>
+  <p><a class = "btn" href = "{% url 'task_form' %}"> + Add Task </a></p>
   {% for task in tasks %}
     <p>{{ task.title }} - {{ task.priority }} - {{ task.status }}</p>
   {% empty %}
