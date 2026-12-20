@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %} New Task {% endblock %}
+{% blockcontent %}
+<div class="card">
+    <h2> New Task </h2>
+    <form method = "post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button class ="btn" type = "submit"> Save</button>
+    </form>
+    <p><a href = "{% url 'task_list'%}"> Back to tasks</a></p>
+</div>
+{% endblock %}

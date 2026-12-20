@@ -35,7 +35,7 @@ def logout(request):
 
 @login_required(login_url="login")
 def home(request):
-    return redirect("task_list.html")
+    return redirect("task_list")
 
 @login_required(login_url="login")
 def task_list(request):
@@ -51,7 +51,7 @@ def task_create(request):
             task.owner = request.user
             task.save()
             return redirect("task_list")
-        else:
+    else:
             form = TaskForm()
-        return render(request , "task_form.html", {"form" : form})
+    return render(request , "task_form.html", {"form" : form})
 
